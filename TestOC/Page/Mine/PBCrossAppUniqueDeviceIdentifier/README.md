@@ -33,10 +33,10 @@ pod 'PBCrossAppUniqueDeviceIdentifier', :path => './PBCrossAppUniqueDeviceIdenti
 
 ## 接入示例：请求、保存和读取 VID
 
-等待页面加载完成，点击“验证操作”中的“模拟请求并保存 VID”。示例延迟约 0.8 秒，返回：
+等待页面加载完成，点击“验证操作”中的“模拟请求并保存 VID”。示例延迟约 0.8 秒，每次生成一个随机 UUID 作为 VID，响应格式如下：
 
 ```json
-{"vid":"17F02809-E0E1-32F4-862E-FACDE862B8DE"}
+{"vid":"随机生成的 UUID 字符串"}
 ```
 
 `requestAndStoreMockVID` 演示宿主收到业务接口响应后的接入方式：
@@ -62,9 +62,9 @@ if (![manager setServerIssuedSharedID:vid]) {
 // 仅需读取已保存 VID 时也可使用：manager.sharedID。
 ```
 
-保存后，“服务端 VID”展示上述固定值，身份来源包含 `server`；身份 JSON/Device.ext 的 `shared_id` 和监测参数 `pb_shared_id` 均使用该值。重新进入页面或重启 App 后，从 Keychain 读取；清除本地身份后 VID 为空，可再次点击模拟请求恢复示例值。
+保存后，“服务端 VID”展示本次返回的随机值，身份来源包含 `server`；身份 JSON/Device.ext 的 `shared_id` 和监测参数 `pb_shared_id` 均使用该值。普通刷新、重新进入页面或重启 App 后，继续从 Keychain 读取已保存值；再次点击模拟请求会生成并保存新的 VID。清除本地身份后 VID 为空，可再次点击模拟请求申请一个新示例值。
 
-假请求位于 `requestMockVIDWithCompletion:`，没有真实网络访问。正式接入时，将该方法替换为业务 VID 请求，并校验响应、处理超时和授权，回调切到主线程；继续使用上述 SDK 保存、读取接口。固定 VID 会对所有设备返回相同结果，仅用于演示，不能用于实际设备识别。该业务接口与 SDK 的 CAID 兼容版本化 `remote` 服务相互独立，无需打开 `remoteConfiguration.enabled`。
+假请求位于 `requestMockVIDWithCompletion:`，没有真实网络访问。正式接入时，将该方法替换为业务 VID 请求，并校验响应、处理超时和授权，回调切到主线程；继续使用上述 SDK 保存、读取接口。随机值由 Demo 的假请求生成，仅用于演示 SDK 接入，不提供服务端设备匹配和幂等发号能力。该业务接口与 SDK 的 CAID 兼容版本化 `remote` 服务相互独立，无需打开 `remoteConfiguration.enabled`。
 
 ## 跨公司匹配验证
 
@@ -84,7 +84,7 @@ if (![manager setServerIssuedSharedID:vid]) {
 2. 打开 `TestOC.xcworkspace`，运行 `TestOC` scheme；
 3. 从“我的”进入 `PBUniqueIdentifierTestController`，再选择 `PBCrossAppUniqueDeviceIdentifierController`，打开“跨 App 身份与归因”；
 4. 等待加载完成后：
-   - 点击“模拟请求并保存 VID”，在身份概览确认固定 VID 和 `server` 来源；
+   - 点击“模拟请求并保存 VID”，在身份概览确认随机 VID 和 `server` 来源；
    - 点击 ID/属性可复制；
    - 点击“复制 Device JSON”可查看拼多多 Device 对象；
    - 点击“验证跨公司匹配”查看匹配原因和置信度；

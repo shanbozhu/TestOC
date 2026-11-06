@@ -15,7 +15,6 @@
 #endif
 
 static NSString * const PBCrossDemoSalt = @"testoc-crossapp-demo-salt";
-static NSString * const PBCrossDemoVID = @"17F02809-E0E1-32F4-862E-FACDE862B8DE";
 
 typedef NS_ENUM(NSInteger, PBCrossDemoSection) {
     PBCrossDemoSectionOverview = 0,
@@ -97,7 +96,7 @@ typedef NS_ENUM(NSInteger, PBCrossDemoSection) {
         @"清除本地身份",
     ];
     self.actionDetails = @[
-        @"模拟接口返回固定 VID → SDK 保存 → 重新加载身份",
+        @"模拟接口返回随机 VID → SDK 保存 → 重新加载身份",
         @"优先使用 SDK 内存缓存",
         @"忽略缓存，重新采集设备属性",
         @"identity.dictionaryRepresentation",
@@ -413,7 +412,8 @@ typedef NS_ENUM(NSInteger, PBCrossDemoSection) {
     // 用异步延迟模拟业务接口；生产环境替换为宿主的网络请求，回调切到主线程。
     // 这是业务 VID 注入示例，与 SDK 的 CAID 兼容 remote 解析接口相互独立。
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.8 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-        completion(@{@"vid": PBCrossDemoVID}, nil);
+        // 每次模拟请求生成一个新 VID；普通加载仍读取 SDK 已保存的值。
+        completion(@{@"vid": NSUUID.UUID.UUIDString}, nil);
     });
 }
 
@@ -558,7 +558,7 @@ typedef NS_ENUM(NSInteger, PBCrossDemoSection) {
         case PBCrossDemoSectionAttributes:
             return @"字段来源为 CAID API v1.15 的 14 个设备公共信息 + 屏幕、CPU、IDFV 等扩展。设备名与 IDFA 只以 MD5 形式出现；空值表示本机/沙箱不可用。";
         case PBCrossDemoSectionActions:
-            return @"点击“模拟请求并保存 VID”可演示接入；固定 VID 仅用于示例，所有设备返回同一值。请求通过本地延迟模拟，不发送网络请求，也不主动请求 ATT。";
+            return @"每次点击“模拟请求并保存 VID”都会生成并保存新的随机 VID；普通刷新读取已保存值。请求通过本地延迟模拟，不发送网络请求，也不主动请求 ATT。";
         case PBCrossDemoSectionAdRequest:
             return @"把 ext.pb_cross_app 原样交给广告主，广告主用同一算法/salt 还原身份后即可匹配；trackingParameters 可追加到点击/曝光监测 URL。";
         case PBCrossDemoSectionCount:
