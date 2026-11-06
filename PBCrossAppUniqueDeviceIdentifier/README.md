@@ -177,7 +177,7 @@ if (result.matched) {
 TestOC/Page/Mine/PBCrossAppUniqueDeviceIdentifier/
 ```
 
-入口：`TestOC → 我的 → PBUniqueIdentifierTestController → PBCrossAppUniqueDeviceIdentifierController`（页面标题“跨 App 身份与归因”）。示例页演示身份加载、服务端 VID、设备属性、广告 Device 对象、`Device.ext` 与跨公司匹配结果；详见该目录下的 README。
+入口：`TestOC → 我的 → PBUniqueIdentifierTestController → PBCrossAppUniqueDeviceIdentifierController`（页面标题“跨 App 身份与归因”）。点击“模拟请求并保存 VID”，即可演示业务接口异步返回 VID 后调用 `setServerIssuedSharedID:` 保存，再通过 `loadIdentityWithCompletion:` 读取新快照。假请求固定返回 `17F02809-E0E1-32F4-862E-FACDE862B8DE`，不发送网络请求；具体接入代码见[示例说明](../TestOC/Page/Mine/PBCrossAppUniqueDeviceIdentifier/README.md)。页面也展示设备属性、广告 Device 对象、`Device.ext` 与跨公司匹配结果。
 
 Podfile 配置：
 

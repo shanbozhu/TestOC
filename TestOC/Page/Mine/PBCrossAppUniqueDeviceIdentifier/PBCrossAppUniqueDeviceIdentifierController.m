@@ -15,6 +15,7 @@
 #endif
 
 static NSString * const PBCrossDemoSalt = @"testoc-crossapp-demo-salt";
+static NSString * const PBCrossDemoVID = @"17F02809-E0E1-32F4-862E-FACDE862B8DE";
 
 typedef NS_ENUM(NSInteger, PBCrossDemoSection) {
     PBCrossDemoSectionOverview = 0,
@@ -86,6 +87,7 @@ typedef NS_ENUM(NSInteger, PBCrossDemoSection) {
         PBCrossAttributeKeyTimeZoneIdentifier,
     ];
     self.actionTitles = @[
+        @"模拟请求并保存 VID",
         @"重新加载身份",
         @"强制刷新（重新采集）",
         @"复制身份 JSON",
@@ -95,6 +97,7 @@ typedef NS_ENUM(NSInteger, PBCrossDemoSection) {
         @"清除本地身份",
     ];
     self.actionDetails = @[
+        @"模拟接口返回固定 VID → SDK 保存 → 重新加载身份",
         @"优先使用 SDK 内存缓存",
         @"忽略缓存，重新采集设备属性",
         @"identity.dictionaryRepresentation",
@@ -139,6 +142,10 @@ typedef NS_ENUM(NSInteger, PBCrossDemoSection) {
 }
 
 - (void)loadIdentityForce:(BOOL)force {
+    [self loadIdentityForce:force successMessage:force ? @"已重新采集设备属性" : @"身份加载完成"];
+}
+
+- (void)loadIdentityForce:(BOOL)force successMessage:(NSString *)successMessage {
     if (self.busy) {
         return;
     }
@@ -164,7 +171,7 @@ typedef NS_ENUM(NSInteger, PBCrossDemoSection) {
         if (error) {
             strongSelf.lastAction = [NSString stringWithFormat:@"加载失败：%@", error.localizedDescription];
         } else {
-            strongSelf.lastAction = force ? @"已重新采集设备属性" : @"身份加载完成";
+            strongSelf.lastAction = successMessage;
         }
         [strongSelf.tableView reloadData];
     };
@@ -349,6 +356,67 @@ typedef NS_ENUM(NSInteger, PBCrossDemoSection) {
 
 #pragma mark - Actions
 
+- (void)requestAndStoreMockVID {
+    if (self.busy) {
+        return;
+    }
+
+    self.busy = YES;
+    self.lastError = nil;
+    self.lastAction = @"正在模拟请求 VID…";
+    self.navigationItem.rightBarButtonItem.enabled = NO;
+    [self.tableView reloadData];
+
+    __weak typeof(self) weakSelf = self;
+    [self requestMockVIDWithCompletion:^(NSDictionary<NSString *, id> *response, NSError *error) {
+        __strong typeof(weakSelf) strongSelf = weakSelf;
+        if (!strongSelf) {
+            return;
+        }
+
+        // 1. 从业务接口响应中取得 VID；真实接入时先验证响应和操作权限。
+        NSString *vid = [response[@"vid"] isKindOfClass:NSString.class] ? response[@"vid"] : nil;
+        NSError *operationError = error;
+        if (!operationError && vid.length == 0) {
+            operationError = [NSError errorWithDomain:NSURLErrorDomain code:NSURLErrorCannotParseResponse
+                userInfo:@{NSLocalizedDescriptionKey: @"接口响应缺少有效 VID"}];
+        }
+
+        PBCrossAppUniqueDeviceIdentifierManager *manager =
+            [PBCrossAppUniqueDeviceIdentifierManager sharedManager];
+        // 2. 通过 SDK 公开 API 写入 Keychain pb_server_shared_id；检查保存结果。
+        if (!operationError && ![manager setServerIssuedSharedID:vid]) {
+            operationError = [NSError errorWithDomain:PBCrossIdentifierErrorDomain
+                code:PBCrossIdentifierErrorIdentityUnavailable
+                userInfo:@{NSLocalizedDescriptionKey: @"SDK 保存 VID 失败，请检查 VID 格式和 Keychain 可用性后重试"}];
+        }
+
+        strongSelf.busy = NO;
+        if (operationError) {
+            strongSelf.lastError = operationError;
+            strongSelf.lastAction = operationError.localizedDescription;
+            strongSelf.navigationItem.rightBarButtonItem.enabled = YES;
+            [strongSelf.tableView reloadData];
+            [strongSelf showMessage:operationError.localizedDescription title:@"请求或保存 VID 失败"];
+            return;
+        }
+
+        // 3. 保存成功会使 SDK 旧缓存失效，重新加载后用 identity.sharedID 读取。
+        // 页面和广告适配器都改用新快照，不直接把接口返回值当作 SDK 读取结果。
+        strongSelf.identity = nil;
+        [strongSelf loadIdentityForce:NO successMessage:@"模拟 VID 已保存，已从 SDK 重新读取"];
+    }];
+}
+
+- (void)requestMockVIDWithCompletion:(void (^)(NSDictionary<NSString *, id> * _Nullable response,
+                                              NSError * _Nullable error))completion {
+    // 用异步延迟模拟业务接口；生产环境替换为宿主的网络请求，回调切到主线程。
+    // 这是业务 VID 注入示例，与 SDK 的 CAID 兼容 remote 解析接口相互独立。
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.8 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        completion(@{@"vid": PBCrossDemoVID}, nil);
+    });
+}
+
 - (void)forceRefresh {
     [self loadIdentityForce:YES];
 }
@@ -490,7 +558,7 @@ typedef NS_ENUM(NSInteger, PBCrossDemoSection) {
         case PBCrossDemoSectionAttributes:
             return @"字段来源为 CAID API v1.15 的 14 个设备公共信息 + 屏幕、CPU、IDFV 等扩展。设备名与 IDFA 只以 MD5 形式出现；空值表示本机/沙箱不可用。";
         case PBCrossDemoSectionActions:
-            return @"Demo 不发送任何网络请求，也不主动请求 ATT。所有复制内容仅保存在剪贴板。";
+            return @"点击“模拟请求并保存 VID”可演示接入；固定 VID 仅用于示例，所有设备返回同一值。请求通过本地延迟模拟，不发送网络请求，也不主动请求 ATT。";
         case PBCrossDemoSectionAdRequest:
             return @"把 ext.pb_cross_app 原样交给广告主，广告主用同一算法/salt 还原身份后即可匹配；trackingParameters 可追加到点击/曝光监测 URL。";
         case PBCrossDemoSectionCount:
@@ -579,7 +647,7 @@ typedef NS_ENUM(NSInteger, PBCrossDemoSection) {
     if (value.length == 0) {
         cell.detailTextLabel.text = row == 2
             ? (self.lastError ? @"VID 暂不可用，请查看状态中的错误"
-               : (self.identity ? @"尚未取得服务端 VID；示例未接入 VID 申请服务" : @"等待加载 VID…"))
+               : (self.identity ? @"尚未取得服务端 VID；请点击“模拟请求并保存 VID”" : @"等待加载 VID…"))
             : @"暂不可用（等待加载或本机采集失败）";
         cell.detailTextLabel.textColor = [UIColor grayColor];
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
@@ -679,24 +747,27 @@ typedef NS_ENUM(NSInteger, PBCrossDemoSection) {
     if (section == PBCrossDemoSectionActions) {
         switch (indexPath.row) {
             case 0:
-                [self loadIdentityForce:NO];
+                [self requestAndStoreMockVID];
                 break;
             case 1:
-                [self loadIdentityForce:YES];
+                [self loadIdentityForce:NO];
                 break;
             case 2:
-                [self copyIdentityJSON];
+                [self loadIdentityForce:YES];
                 break;
             case 3:
-                [self copyDeviceJSON];
+                [self copyIdentityJSON];
                 break;
             case 4:
-                [self copyDeviceExtension];
+                [self copyDeviceJSON];
                 break;
             case 5:
-                [self verifyCrossCompanyMatch];
+                [self copyDeviceExtension];
                 break;
             case 6:
+                [self verifyCrossCompanyMatch];
+                break;
+            case 7:
                 [self confirmClearIdentity];
                 break;
             default:
