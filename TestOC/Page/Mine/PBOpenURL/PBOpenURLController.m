@@ -55,59 +55,75 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
+    CGFloat top = 150;
+    CGFloat left = 20;
+    CGFloat margin = 10;
+    CGFloat btnWidth = (APPLICATION_FRAME_WIDTH - left - left - margin) / 2.0;
+    CGFloat btnHeigth = 50;
+    
     UIButton *schemaBtn = [UIButton buttonWithType:UIButtonTypeCustom];
     [self.view addSubview:schemaBtn];
-    schemaBtn.frame = CGRectMake(50, 150, 100, 50);
+    schemaBtn.frame = CGRectMake(left, top, btnWidth, btnHeigth);
     schemaBtn.layer.borderColor = [UIColor redColor].CGColor;
     schemaBtn.layer.borderWidth = 1.112;
-    [schemaBtn setTitle:@"schema 方式打开「百度」" forState:UIControlStateNormal];
+    [schemaBtn setTitle:@"schema\n打开「百度」" forState:UIControlStateNormal];
     [schemaBtn setTitleColor:[UIColor blackColor] forState:UIControlStateNormal];
     schemaBtn.titleLabel.font = [UIFont systemFontOfSize:12];
     [schemaBtn addTarget:self action:@selector(schemaBtnOnClick:) forControlEvents:UIControlEventTouchUpInside];
+    schemaBtn.titleLabel.numberOfLines = 2;
+    schemaBtn.titleLabel.textAlignment = NSTextAlignmentCenter;
     
     UIButton *uLinkBtn = [UIButton buttonWithType:UIButtonTypeCustom];
     [self.view addSubview:uLinkBtn];
-    uLinkBtn.frame = CGRectMake(200, 150, 100, 50);
+    uLinkBtn.frame = CGRectMake(schemaBtn.pb_right + margin, schemaBtn.pb_top, btnWidth, btnHeigth);
     uLinkBtn.layer.borderColor = [UIColor redColor].CGColor;
     uLinkBtn.layer.borderWidth = 1.112;
-    [uLinkBtn setTitle:@"universal link 方式打开「百度」" forState:UIControlStateNormal];
+    [uLinkBtn setTitle:@"universal link\n打开「百度」" forState:UIControlStateNormal];
     [uLinkBtn setTitleColor:[UIColor blackColor] forState:UIControlStateNormal];
     uLinkBtn.titleLabel.font = [UIFont systemFontOfSize:12];
     [uLinkBtn addTarget:self action:@selector(uLinkBtnOnClick:) forControlEvents:UIControlEventTouchUpInside];
+    uLinkBtn.titleLabel.numberOfLines = 2;
+    uLinkBtn.titleLabel.textAlignment = NSTextAlignmentCenter;
     
     UIButton *uLinkBtn1 = [UIButton buttonWithType:UIButtonTypeCustom];
     [self.view addSubview:uLinkBtn1];
-    uLinkBtn1.frame = CGRectMake(50, 250, 100, 50);
+    uLinkBtn1.frame = CGRectMake(left, schemaBtn.pb_bottom + margin, btnWidth, btnHeigth);
     uLinkBtn1.layer.borderColor = [UIColor redColor].CGColor;
     uLinkBtn1.layer.borderWidth = 1.112;
-    [uLinkBtn1 setTitle:@"universal link 方式打开「百度 1」" forState:UIControlStateNormal];
+    [uLinkBtn1 setTitle:@"universal link\n打开「百度 1」" forState:UIControlStateNormal];
     [uLinkBtn1 setTitleColor:[UIColor blackColor] forState:UIControlStateNormal];
     uLinkBtn1.titleLabel.font = [UIFont systemFontOfSize:12];
     [uLinkBtn1 addTarget:self action:@selector(uLinkBtnOnClick1:) forControlEvents:UIControlEventTouchUpInside];
+    uLinkBtn1.titleLabel.numberOfLines = 2;
+    uLinkBtn1.titleLabel.textAlignment = NSTextAlignmentCenter;
     
     UIButton *uLinkBtn2 = [UIButton buttonWithType:UIButtonTypeCustom];
     [self.view addSubview:uLinkBtn2];
-    uLinkBtn2.frame = CGRectMake(200, 250, 100, 50);
+    uLinkBtn2.frame = CGRectMake(uLinkBtn1.pb_right + margin, uLinkBtn1.pb_top, btnWidth, btnHeigth);
     uLinkBtn2.layer.borderColor = [UIColor redColor].CGColor;
     uLinkBtn2.layer.borderWidth = 1.112;
-    [uLinkBtn2 setTitle:@"universal link 方式打开「百度 2」" forState:UIControlStateNormal];
+    [uLinkBtn2 setTitle:@"universal link\n打开「百度 2」" forState:UIControlStateNormal];
     [uLinkBtn2 setTitleColor:[UIColor blackColor] forState:UIControlStateNormal];
     uLinkBtn2.titleLabel.font = [UIFont systemFontOfSize:12];
     [uLinkBtn2 addTarget:self action:@selector(uLinkBtnOnClick2:) forControlEvents:UIControlEventTouchUpInside];
+    uLinkBtn2.titleLabel.numberOfLines = 2;
+    uLinkBtn2.titleLabel.textAlignment = NSTextAlignmentCenter;
 
     UIButton *safariBtn = [UIButton buttonWithType:UIButtonTypeCustom];
     [self.view addSubview:safariBtn];
-    safariBtn.frame = CGRectMake(50, 350, 250, 50);
+    safariBtn.frame = CGRectMake(left, uLinkBtn1.pb_bottom + margin, btnWidth, btnHeigth);
     safariBtn.layer.borderColor = [UIColor redColor].CGColor;
     safariBtn.layer.borderWidth = 1.112;
-    [safariBtn setTitle:@"SFSafariViewController 打开网页" forState:UIControlStateNormal];
+    [safariBtn setTitle:@"SFSafariViewController\n打开网页" forState:UIControlStateNormal];
     [safariBtn setTitleColor:[UIColor blackColor] forState:UIControlStateNormal];
     safariBtn.titleLabel.font = [UIFont systemFontOfSize:12];
     [safariBtn addTarget:self action:@selector(safariBtnOnClick:) forControlEvents:UIControlEventTouchUpInside];
+    safariBtn.titleLabel.numberOfLines = 2;
+    safariBtn.titleLabel.textAlignment = NSTextAlignmentCenter;
 
     UIButton *storeProductBtn = [UIButton buttonWithType:UIButtonTypeCustom];
     [self.view addSubview:storeProductBtn];
-    storeProductBtn.frame = CGRectMake(50, 450, 250, 50);
+    storeProductBtn.frame = CGRectMake(safariBtn.pb_right + margin, safariBtn.pb_top, btnWidth, btnHeigth);
     storeProductBtn.layer.borderColor = [UIColor redColor].CGColor;
     storeProductBtn.layer.borderWidth = 1.112;
     [storeProductBtn setTitle:@"SKStoreProductViewController\n打开「百度」下载页" forState:UIControlStateNormal];
