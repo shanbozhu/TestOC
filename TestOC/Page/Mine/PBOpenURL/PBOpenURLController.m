@@ -26,11 +26,11 @@
 
 // 百度主板 universal link
 #define baiduboxapp_universal_link @"https://boxer.baidu.com/scheme"
-// 百度极速版 universal link
-#define baiduboxlite_universal_link @"https://wakeup.baidu.com/baiduboxlite/scheme"
-
 // 百度主板 schema
 #define baiduboxapp_schema @"baiduboxapp://"
+
+// 百度极速版 universal link
+#define baiduboxlite_universal_link @"https://wakeup.baidu.com/baiduboxlite/scheme"
 // 百度极速版 schema
 #define baiduboxlite_schema @"baiduboxlite://"
 
