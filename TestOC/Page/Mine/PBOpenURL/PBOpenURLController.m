@@ -14,6 +14,7 @@
 
 // 在异步加载期间持有产品页，同时避免重复加载。
 @property (nonatomic, strong) SKStoreProductViewController *storeProductViewController;
+@property (nonatomic, strong) UIScrollView *scrollView;
 
 @end
 
@@ -54,6 +55,15 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+
+    self.view.backgroundColor = [UIColor whiteColor];
+    UIScrollView *scrollView = [[UIScrollView alloc] initWithFrame:self.view.bounds];
+    self.scrollView = scrollView;
+    [self.view addSubview:scrollView];
+    scrollView.alwaysBounceVertical = YES;
+    if (@available(iOS 11.0, *)) {
+        scrollView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
+    }
     
     CGFloat top = 150;
     CGFloat left = 20;
@@ -62,7 +72,7 @@
     CGFloat btnHeigth = 50;
     
     UIButton *schemaBtn = [UIButton buttonWithType:UIButtonTypeCustom];
-    [self.view addSubview:schemaBtn];
+    [self.scrollView addSubview:schemaBtn];
     schemaBtn.frame = CGRectMake(left, top, btnWidth, btnHeigth);
     schemaBtn.layer.borderColor = [UIColor redColor].CGColor;
     schemaBtn.layer.borderWidth = 1.112;
@@ -74,7 +84,7 @@
     schemaBtn.titleLabel.textAlignment = NSTextAlignmentCenter;
     
     UIButton *uLinkBtn = [UIButton buttonWithType:UIButtonTypeCustom];
-    [self.view addSubview:uLinkBtn];
+    [self.scrollView addSubview:uLinkBtn];
     uLinkBtn.frame = CGRectMake(schemaBtn.pb_right + margin, schemaBtn.pb_top, btnWidth, btnHeigth);
     uLinkBtn.layer.borderColor = [UIColor redColor].CGColor;
     uLinkBtn.layer.borderWidth = 1.112;
@@ -86,7 +96,7 @@
     uLinkBtn.titleLabel.textAlignment = NSTextAlignmentCenter;
     
     UIButton *uLinkBtn1 = [UIButton buttonWithType:UIButtonTypeCustom];
-    [self.view addSubview:uLinkBtn1];
+    [self.scrollView addSubview:uLinkBtn1];
     uLinkBtn1.frame = CGRectMake(left, schemaBtn.pb_bottom + margin, btnWidth, btnHeigth);
     uLinkBtn1.layer.borderColor = [UIColor redColor].CGColor;
     uLinkBtn1.layer.borderWidth = 1.112;
@@ -98,7 +108,7 @@
     uLinkBtn1.titleLabel.textAlignment = NSTextAlignmentCenter;
     
     UIButton *uLinkBtn2 = [UIButton buttonWithType:UIButtonTypeCustom];
-    [self.view addSubview:uLinkBtn2];
+    [self.scrollView addSubview:uLinkBtn2];
     uLinkBtn2.frame = CGRectMake(uLinkBtn1.pb_right + margin, uLinkBtn1.pb_top, btnWidth, btnHeigth);
     uLinkBtn2.layer.borderColor = [UIColor redColor].CGColor;
     uLinkBtn2.layer.borderWidth = 1.112;
@@ -110,7 +120,7 @@
     uLinkBtn2.titleLabel.textAlignment = NSTextAlignmentCenter;
 
     UIButton *safariBtn = [UIButton buttonWithType:UIButtonTypeCustom];
-    [self.view addSubview:safariBtn];
+    [self.scrollView addSubview:safariBtn];
     safariBtn.frame = CGRectMake(left, uLinkBtn1.pb_bottom + margin, btnWidth, btnHeigth);
     safariBtn.layer.borderColor = [UIColor redColor].CGColor;
     safariBtn.layer.borderWidth = 1.112;
@@ -122,7 +132,7 @@
     safariBtn.titleLabel.textAlignment = NSTextAlignmentCenter;
 
     UIButton *storeProductBtn = [UIButton buttonWithType:UIButtonTypeCustom];
-    [self.view addSubview:storeProductBtn];
+    [self.scrollView addSubview:storeProductBtn];
     storeProductBtn.frame = CGRectMake(safariBtn.pb_right + margin, safariBtn.pb_top, btnWidth, btnHeigth);
     storeProductBtn.layer.borderColor = [UIColor redColor].CGColor;
     storeProductBtn.layer.borderWidth = 1.112;
@@ -134,6 +144,85 @@
     storeProductBtn.titleLabel.numberOfLines = 2;
     storeProductBtn.titleLabel.textAlignment = NSTextAlignmentCenter;
     [storeProductBtn addTarget:self action:@selector(storeProductBtnOnClick:) forControlEvents:UIControlEventTouchUpInside];
+
+    CGFloat contentWidth = CGRectGetWidth(self.scrollView.bounds) - left * 2.0;
+    CGFloat explanationTop = storeProductBtn.pb_bottom + 24.0;
+    UILabel *explanationTitleLabel = [[UILabel alloc] initWithFrame:CGRectMake(left, explanationTop, contentWidth, 26.0)];
+    explanationTitleLabel.font = [UIFont boldSystemFontOfSize:18.0];
+    explanationTitleLabel.textColor = [UIColor colorWithWhite:0.12 alpha:1.0];
+    explanationTitleLabel.text = @"按钮说明（从上到下对应页面按钮）";
+    [self.scrollView addSubview:explanationTitleLabel];
+
+    explanationTop = CGRectGetMaxY(explanationTitleLabel.frame) + 14.0;
+    explanationTop = [self addExplanationWithTitle:@"1. schema 方式打开「百度」"
+                                               body:@"通过 baiduboxapp:// 直接调用百度 App。代码先使用 canOpenURL: 检查是否可以处理该 Scheme，再调用 UIApplication 的 openURL:options:completionHandler:。如果打开失败，会回退到 App Store universal link。首次使用时，还需要在 Info.plist 的 LSApplicationQueriesSchemes 中允许查询 baiduboxapp。"
+                                                top:explanationTop
+                                              width:contentWidth
+                                               left:left];
+    explanationTop = [self addExplanationWithTitle:@"2. universal link 打开「百度」"
+                                               body:@"通过 https://boxer.baidu.com/scheme 交给系统处理。百度已安装且 Associated Domains 配置正确时会进入百度；否则会打开网页或下载中间页。这里使用 UIApplication openURL:options:completionHandler:，因此允许系统在无法调起 App 时回退到网页。"
+                                                top:explanationTop
+                                              width:contentWidth
+                                               left:left];
+    explanationTop = [self addExplanationWithTitle:@"3. 仅尝试 universal link 调起 App"
+                                               body:@"仍然使用百度 universal link，但传入 UIApplicationOpenURLOptionUniversalLinksOnly = YES。系统只尝试调起已安装并正确关联的百度 App；如果无法匹配，completionHandler 会返回 NO，也不会自动打开 Safari 或网页。"
+                                                top:explanationTop
+                                              width:contentWidth
+                                               left:left];
+    explanationTop = [self addExplanationWithTitle:@"4. 用 SFSafariViewController 加载百度链接"
+                                               body:@"使用 SFSafariViewController initWithURL: 在当前 App 内加载百度 universal link。这里把链接当作 HTTPS 网页交给 Safari 组件展示，不是通过 UIApplication openURL: 调起其他 App，适合观察链接未命中 App 时的网页结果。"
+                                                top:explanationTop
+                                              width:contentWidth
+                                               left:left];
+    explanationTop = [self addExplanationWithTitle:@"5. SFSafariViewController 打开普通网页"
+                                               body:@"加载 https://www.baidu.com，并在 App 内展示 Safari 页面。代码通过 SFSafariViewControllerConfiguration 关闭阅读模式、允许工具栏折叠，设置导航栏颜色和 Close 按钮；代理回调会记录页面关闭以及首次加载重定向。"
+                                                top:explanationTop
+                                              width:contentWidth
+                                               left:left];
+    explanationTop = [self addExplanationWithTitle:@"6. SKStoreProductViewController 打开「百度」下载页"
+                                               body:@"通过 StoreKit 使用百度的 iTunes App ID 382201985 调用 loadProductWithParameters:completionBlock: 异步加载 App Store 产品页。加载成功后在当前 App 内展示，用户可以查看详情并主动下载；加载失败会提示错误，点击完成后通过代理关闭产品页。产品内容依赖网络，建议在真机环境验证。"
+                                                top:explanationTop
+                                              width:contentWidth
+                                               left:left];
+
+    self.scrollView.contentSize = CGSizeMake(CGRectGetWidth(self.scrollView.bounds), explanationTop + 24.0);
+}
+
+- (CGFloat)addExplanationWithTitle:(NSString *)title
+                               body:(NSString *)body
+                                top:(CGFloat)top
+                              width:(CGFloat)width
+                               left:(CGFloat)left {
+    NSString *text = [NSString stringWithFormat:@"%@\n%@", title, body];
+    NSMutableAttributedString *attributedText = [[NSMutableAttributedString alloc] initWithString:text];
+    NSMutableParagraphStyle *paragraphStyle = [[NSMutableParagraphStyle alloc] init];
+    paragraphStyle.lineSpacing = 3.0;
+    paragraphStyle.paragraphSpacing = 4.0;
+    [attributedText addAttribute:NSParagraphStyleAttributeName value:paragraphStyle range:NSMakeRange(0, text.length)];
+    [attributedText addAttributes:@{
+        NSFontAttributeName : [UIFont boldSystemFontOfSize:15.0],
+        NSForegroundColorAttributeName : [UIColor colorWithWhite:0.12 alpha:1.0]
+    } range:NSMakeRange(0, title.length)];
+    [attributedText addAttributes:@{
+        NSFontAttributeName : [UIFont systemFontOfSize:14.0],
+        NSForegroundColorAttributeName : [UIColor colorWithWhite:0.28 alpha:1.0]
+    } range:NSMakeRange(title.length + 1, body.length)];
+
+    CGFloat labelWidth = width - 24.0;
+    UILabel *textLabel = [[UILabel alloc] initWithFrame:CGRectZero];
+    textLabel.numberOfLines = 0;
+    textLabel.attributedText = attributedText;
+    CGSize labelSize = [textLabel sizeThatFits:CGSizeMake(labelWidth, CGFLOAT_MAX)];
+
+    UIView *container = [[UIView alloc] initWithFrame:CGRectMake(left, top, width, labelSize.height + 20.0)];
+    container.backgroundColor = [UIColor colorWithWhite:0.96 alpha:1.0];
+    container.layer.cornerRadius = 6.0;
+    container.layer.masksToBounds = YES;
+    [self.scrollView addSubview:container];
+
+    textLabel.frame = CGRectMake(12.0, 10.0, labelWidth, labelSize.height);
+    [container addSubview:textLabel];
+    return CGRectGetMaxY(container.frame) + 12.0;
 }
 
 - (BOOL)isInstalled:(NSURL *)schema {
