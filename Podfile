@@ -14,24 +14,26 @@ platform :ios, '12.0'
 
 target "TestOC" do
   # menta 海外版
-  # pod 'MentaMediationGlobal',      '1.0.27'
-  # pod 'MentaVlionGlobalAdapter',   '1.0.27'
-  # pod 'MentaVlionGlobal',          '1.0.27'
-  # pod 'MentaBaseGlobal',           '1.0.27'
+  pod 'MentaMediationGlobal',      '1.0.37'
+  pod 'MentaVlionGlobalAdapter',   '1.0.37'
+  pod 'MentaVlionGlobal',          '1.0.37'
+  pod 'MentaBaseGlobal',           '1.0.37'
   
   # menta 国内版
-  pod 'ToBidMentaCNAdapter',    '7.04.03'
+#  pod 'ToBidMentaCNAdapter',    '7.04.03'
+
+  pod 'AnyThinkiOS',             '6.5.85'
+  pod 'ATMentaCNAdapter',        '7.06.08'
   
-  pod 'MentaUnifiedSDK',        '7.04.04'
-  pod 'MentaVlionBaseSDK',      '7.04.04'
-  pod 'MentaVlionSDK',          '7.04.04'
-  pod 'MentaVlionAdapter',      '7.04.04'
-  # pod 'MentaVlionLiteAdapter',  '7.04.04'
-  
-  pod 'MentaBaiduAdapter',      '7.04.04'
-  pod 'MentaGDTAdapter',        '7.04.04'
-  pod 'MentaCSJAdapter',        '7.04.04'
-  pod 'MentaKSAdapter',         '7.04.04'
+  pod 'MentaUnifiedSDK',         '7.06.08'
+  pod 'MentaVlionBaseSDK',       '7.06.08'
+  pod 'MentaVlionSDK',           '7.06.08'
+  pod 'MentaVlionAdapter',       '7.06.08'
+#  pod 'MentaVlionLiteAdapter',   '7.06.08'
+  pod 'MentaBaiduAdapter',       '7.06.08'
+  pod 'MentaGDTAdapter',         '7.06.08'
+  pod 'MentaCSJAdapter',         '7.06.08'
+  pod 'MentaKSAdapter',          '7.06.08'
   
   # menta 国内版 私有仓库
 #  pod 'MentaUnifiedSDK',        '7.04.02-TEST'

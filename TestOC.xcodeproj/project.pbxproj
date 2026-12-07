@@ -380,9 +380,6 @@
 		95C8742B22E844CB002795D0 /* libxml2.2.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 95C8742A22E844CA002795D0 /* libxml2.2.tbd */; };
 		95D34C97267357250007A67D /* PBSwiftController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95D34C96267357250007A67D /* PBSwiftController.swift */; };
 		95F4697E3006821A008EFE2B /* AppDelegate+Menta.m in Sources */ = {isa = PBXBuildFile; fileRef = 95F4697D3006821A008EFE2B /* AppDelegate+Menta.m */; };
-		95F469883006844B008EFE2B /* DemoBaseViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 95F469873006844B008EFE2B /* DemoBaseViewController.m */; };
-		95F4698D30068456008EFE2B /* DemoTaskTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 95F4698C30068456008EFE2B /* DemoTaskTableViewCell.m */; };
-		95F4698E30068456008EFE2B /* DemoMUVidEarnViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 95F4698A30068456008EFE2B /* DemoMUVidEarnViewController.m */; };
 		95FE67222E0BC8B9005DCDCE /* block为何使用copy修饰.png in Resources */ = {isa = PBXBuildFile; fileRef = 95FE67212E0BC8B9005DCDCE /* block为何使用copy修饰.png */; };
 		95FE67282E0BCCE2005DCDCE /* _cmd与@selector(task)一样吗.png in Resources */ = {isa = PBXBuildFile; fileRef = 95FE67272E0BCCE2005DCDCE /* _cmd与@selector(task)一样吗.png */; };
 		95FE672A2E0BD3DC005DCDCE /* base64编码是什么.png in Resources */ = {isa = PBXBuildFile; fileRef = 95FE67292E0BD3DC005DCDCE /* base64编码是什么.png */; };
@@ -1082,12 +1079,6 @@
 		95D34C96267357250007A67D /* PBSwiftController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBSwiftController.swift; sourceTree = "<group>"; };
 		95F4697C3006821A008EFE2B /* AppDelegate+Menta.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "AppDelegate+Menta.h"; sourceTree = "<group>"; };
 		95F4697D3006821A008EFE2B /* AppDelegate+Menta.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "AppDelegate+Menta.m"; sourceTree = "<group>"; };
-		95F469863006844B008EFE2B /* DemoBaseViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DemoBaseViewController.h; sourceTree = "<group>"; };
-		95F469873006844B008EFE2B /* DemoBaseViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DemoBaseViewController.m; sourceTree = "<group>"; };
-		95F4698930068456008EFE2B /* DemoMUVidEarnViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DemoMUVidEarnViewController.h; sourceTree = "<group>"; };
-		95F4698A30068456008EFE2B /* DemoMUVidEarnViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DemoMUVidEarnViewController.m; sourceTree = "<group>"; };
-		95F4698B30068456008EFE2B /* DemoTaskTableViewCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DemoTaskTableViewCell.h; sourceTree = "<group>"; };
-		95F4698C30068456008EFE2B /* DemoTaskTableViewCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DemoTaskTableViewCell.m; sourceTree = "<group>"; };
 		95FE67212E0BC8B9005DCDCE /* block为何使用copy修饰.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "block为何使用copy修饰.png"; sourceTree = "<group>"; };
 		95FE67272E0BCCE2005DCDCE /* _cmd与@selector(task)一样吗.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "_cmd与@selector(task)一样吗.png"; sourceTree = "<group>"; };
 		95FE67292E0BD3DC005DCDCE /* base64编码是什么.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "base64编码是什么.png"; sourceTree = "<group>"; };
@@ -3372,19 +3363,6 @@
 			path = PBSwift;
 			sourceTree = "<group>";
 		};
-		95F4697F300683A8008EFE2B /* PBMenta */ = {
-			isa = PBXGroup;
-			children = (
-				95F4698930068456008EFE2B /* DemoMUVidEarnViewController.h */,
-				95F4698A30068456008EFE2B /* DemoMUVidEarnViewController.m */,
-				95F4698B30068456008EFE2B /* DemoTaskTableViewCell.h */,
-				95F4698C30068456008EFE2B /* DemoTaskTableViewCell.m */,
-				95F469863006844B008EFE2B /* DemoBaseViewController.h */,
-				95F469873006844B008EFE2B /* DemoBaseViewController.m */,
-			);
-			path = PBMenta;
-			sourceTree = "<group>";
-		};
 		95FE67202E0BC8A3005DCDCE /* Picture */ = {
 			isa = PBXGroup;
 			children = (
@@ -3532,7 +3510,6 @@
 			isa = PBXGroup;
 			children = (
 				95CC6DDD3090778000577B2C /* PBCrossAppUniqueDeviceIdentifier */,
-				95F4697F300683A8008EFE2B /* PBMenta */,
 				95B90E2A2FF20A8D009819C5 /* PBPAG */,
 				95B90E1A2FED208E009819C5 /* PBShake */,
 				95B90E102FEC2DB2009819C5 /* PBBackgroundTask */,
@@ -3797,6 +3774,7 @@
 				"${PODS_ROOT}/BaiduMobAdSDK/baidumobadsdk.bundle",
 				"${PODS_ROOT}/MentaVlionAdapter/MVAdapterSDK.bundle",
 				"${PODS_ROOT}/MentaVlionBaseSDK/MVBaseSDK.bundle",
+				"${PODS_ROOT}/MentaVlionGlobal/Resource/VlionGlobal.bundle",
 				"${PODS_ROOT}/PBMineSDK/Resources/PBMineSDK.bundle",
 			);
 			name = "[CP] Copy Pods Resources";
@@ -3807,6 +3785,7 @@
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/baidumobadsdk.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MVAdapterSDK.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MVBaseSDK.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/VlionGlobal.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/PBMineSDK.bundle",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -3844,6 +3823,7 @@
 				"${BUILT_PRODUCTS_DIR}/YYText/YYText.framework",
 				"${BUILT_PRODUCTS_DIR}/YYWebImage/YYWebImage.framework",
 				"${BUILT_PRODUCTS_DIR}/lottie-ios/Lottie.framework",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/AnyThinkiOS/AnyThinkSDK/AnyThinkSDK.framework/AnyThinkSDK",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/BUTTSDKFramework/Core/TTSDKCore.framework/TTSDKCore",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/BUTTSDKFramework/LiveBase/TTSDKLiveBase.framework/TTSDKLiveBase",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/BUTTSDKFramework/LivePlayer/Lite/TTSDKLivePlayerLite.framework/TTSDKLivePlayerLite",
@@ -3858,6 +3838,7 @@
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/GDTMobSDK/GDTMobSDK.framework/GDTMobSDK",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/GDTMobSDK/Tquic.framework/Tquic",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/KSAdSDK/KSAdSDK.framework/KSAdSDK",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/SmartdigimktCNSDK/SmartdigimktSDK.framework/SmartdigimktSDK",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/libpag/libpag.framework/libpag",
 			);
 			name = "[CP] Embed Pods Frameworks";
@@ -3885,6 +3866,7 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/YYText.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/YYWebImage.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Lottie.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/AnyThinkSDK.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/TTSDKCore.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/TTSDKLiveBase.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/TTSDKLivePlayerLite.framework",
@@ -3899,6 +3881,7 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/GDTMobSDK.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Tquic.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/KSAdSDK.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SmartdigimktSDK.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/libpag.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -4095,8 +4078,6 @@
 				5CEFE46C281031170073BC47 /* PBArrayDeleteController.m in Sources */,
 				5C2D061B280BFBFC00C775B3 /* PBCellHeightZeroController.m in Sources */,
 				5C6C1B2529EE48C800429589 /* PBAnimationOneController.m in Sources */,
-				95F4698D30068456008EFE2B /* DemoTaskTableViewCell.m in Sources */,
-				95F4698E30068456008EFE2B /* DemoMUVidEarnViewController.m in Sources */,
 				5C0949662812C5C3002CEBC2 /* PBCellHeightThreeController.m in Sources */,
 				957593FB22F84F3B009CA618 /* PBGCDLockOneController.m in Sources */,
 				9575930A22F81E65009CA618 /* PBMemoryListController.m in Sources */,
@@ -4220,7 +4201,6 @@
 				957593D922F84F20009CA618 /* PBGCDListTenController.m in Sources */,
 				5C0949792812C679002CEBC2 /* PBCellHeightTwoCell.m in Sources */,
 				5C2D0622280BFBFC00C775B3 /* PBCellHeightZeroCell.m in Sources */,
-				95F469883006844B008EFE2B /* DemoBaseViewController.m in Sources */,
 				9575998122FC2415009CA618 /* TFHppleElement.m in Sources */,
 				9547319E22E059A000F6BFA2 /* PBMineController.m in Sources */,
 				9539748B2CDA385000EDF4C2 /* PBExceptionController.m in Sources */,
