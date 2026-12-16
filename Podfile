@@ -22,9 +22,9 @@ target "TestOC" do
   # menta 国内版
   
   # ToBid
-  pod 'ToBid-iOS',               '5.11.0'
-  pod 'ToBidMentaCNAdapter',     '7.06.14'
-
+  pod 'ToBid-iOS-RC',            '5.11.0'
+  pod 'ToBidMentaCNAdapter',     '7.06.15'
+  
   # TopOn（国外）
   # Taku（国内、AnyThink）
   pod 'AnyThinkiOS',             '6.5.85'
