@@ -20,20 +20,27 @@ target "TestOC" do
   pod 'MentaBaseGlobal',           '1.0.37'
   
   # menta 国内版
-#  pod 'ToBidMentaCNAdapter',    '7.04.03'
+  
+  # ToBid
+  pod 'ToBid-iOS',               '5.11.0'
+  pod 'ToBidMentaCNAdapter',     '7.06.14'
 
+  # TopOn（国外）
+  # Taku（国内、AnyThink）
   pod 'AnyThinkiOS',             '6.5.85'
   pod 'ATMentaCNAdapter',        '7.06.08'
   
-  pod 'MentaUnifiedSDK',         '7.06.08'
-  pod 'MentaVlionBaseSDK',       '7.06.08'
-  pod 'MentaVlionSDK',           '7.06.08'
-  pod 'MentaVlionAdapter',       '7.06.08'
-#  pod 'MentaVlionLiteAdapter',   '7.06.08'
-  pod 'MentaBaiduAdapter',       '7.06.08'
-  pod 'MentaGDTAdapter',         '7.06.08'
-  pod 'MentaCSJAdapter',         '7.06.08'
-  pod 'MentaKSAdapter',          '7.06.08'
+  pod 'MentaUnifiedSDK',         '7.06.14'
+  pod 'MentaVlionBaseSDK',       '7.06.14'
+  pod 'MentaVlionSDK',           '7.06.14'
+  pod 'MentaVlionAdapter',       '7.06.14'
+  #pod 'MentaVlionLiteAdapter',   '7.06.14'
+  pod 'MentaBaiduAdapter',       '7.06.14'
+  pod 'MentaGDTAdapter',         '7.06.14'
+  pod 'MentaCSJAdapter',         '7.06.14'
+  pod 'MentaKSAdapter',          '7.06.14'
+  pod 'MentaMeiShuAdapter',      '7.06.14'
+  pod 'MentaSZYDAdapter',        '7.06.14'
   
   # menta 国内版 私有仓库
 #  pod 'MentaUnifiedSDK',        '7.04.02-TEST'
