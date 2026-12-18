@@ -12,6 +12,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface AppDelegate (UniversalLink)
 
+- (BOOL)handleOpenURL:(NSURL *)url;
+- (BOOL)handleUserActivity:(NSUserActivity *)userActivity;
+
 @end
 
 NS_ASSUME_NONNULL_END

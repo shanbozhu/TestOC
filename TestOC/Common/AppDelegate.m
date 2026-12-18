@@ -21,9 +21,22 @@
 
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    UIWindow *window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
+    if (@available(iOS 13.0, *)) {
+        // SceneDelegate creates the window for the scene.
+    } else {
+        [self prepareWindow:[[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds]];
+    }
+
+    [[PBScreenshotMonitor sharedMonitor] startMonitoring];
+    // 初始化Sdk
+    [self setUpMentaSDK];
+
+    return YES;
+}
+
+- (void)prepareWindow:(UIWindow *)window {
+    // Keep the app delegate window available to existing UI helpers.
     self.window = window;
-    [self.window makeKeyAndVisible];
     self.window.backgroundColor = [UIColor whiteColor];
     
 //    // Controller
@@ -69,12 +82,7 @@
     
     //window.rootViewController
     self.window.rootViewController = tab;
-    
-    [[PBScreenshotMonitor sharedMonitor] startMonitoring];
-    // 初始化Sdk
-    [self setUpMentaSDK];
-    
-    return YES;
+    [self.window makeKeyAndVisible];
 }
 
 

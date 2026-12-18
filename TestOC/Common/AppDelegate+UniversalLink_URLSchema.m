@@ -12,6 +12,10 @@
 
 // URLSchema
 - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation {
+    return [self handleOpenURL:url];
+}
+
+- (BOOL)handleOpenURL:(NSURL *)url {
     NSLog(@"url.absoluteString = %@", url.absoluteString);
     
     if ([url.scheme isEqualToString:@"TestOCAAA"]) {
@@ -22,6 +26,10 @@
 
 // UniversalLink
 - (BOOL)application:(UIApplication *)application continueUserActivity:(NSUserActivity *)userActivity restorationHandler:(void (^)(NSArray * _Nullable))restorationHandler {
+    return [self handleUserActivity:userActivity];
+}
+
+- (BOOL)handleUserActivity:(NSUserActivity *)userActivity {
     if ([userActivity.activityType isEqualToString:NSUserActivityTypeBrowsingWeb]) {
         NSURL *url = userActivity.webpageURL;
         NSLog(@"url.absoluteString = %@", url.absoluteString);
